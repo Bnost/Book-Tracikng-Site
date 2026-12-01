@@ -190,7 +190,7 @@ function kitapSil() {
     return;
   }
 
-  location.replace("library.html");   // silinen kitabın sayfasına geri dönülmesin
+  location.replace("../kitapligim/library.html");   // silinen kitabın sayfasına geri dönülmesin
 }
 
 function incelemeSil() {
@@ -200,7 +200,8 @@ function incelemeSil() {
   }
 
   try {
-    localStorage.removeItem("inceleme-" + kitap.id);
+    // "null" kaydedilir: reviews.js'te hazır inceleme olsa bile silinmiş sayılır
+    localStorage.setItem("inceleme-" + kitap.id, "null");
   } catch (hata) {
     alert("İnceleme silinemedi.");
     return;
@@ -225,7 +226,7 @@ if (kitap == null) {
   let sirali = alfabetikSirala();
   for (let i = 0; i < sirali.length; i++) {
     html = html +
-      '<a href="details.html?id=' + sirali[i].id + '">' +
+      '<a href="' + detayAdresi(sirali[i].id) + '">' +
         '<div class="secim-kapak">' + kapakHtml(sirali[i]) + '</div>' +
         '<p class="secim-ad">' + sirali[i].title + '</p>' +
         '<p class="secim-yazar">' + sirali[i].author + '</p>' +
@@ -257,4 +258,9 @@ if (kitap == null) {
   durumlariGoster();
   benimIncelemem = incelemeOku(kitap.id);
   incelemeleriGoster();
+
+  // Okuma Geçmişi'nden "details.html?id=3#incelemeler" ile gelindiyse incelemelere in
+  if (location.hash == "#incelemeler") {
+    document.getElementById("incelemeler").scrollIntoView();
+  }
 }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Tracking | Home</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../ortak/style.css">
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
@@ -12,15 +12,15 @@
     <!-- Herkesin sayfasında aynı olacak menü. Bookbox'a tıklayınca ana sayfaya döner -->
     <nav class="page-select">
         <a class="logo" href="index.html">Bookbox</a>
-        <a class="pages" href="library.html">Kitaplığım</a>
-        <a class="pages" href="details.html">Kitap Detayı</a>
-        <a class="pages" href="add-book.html">Kitap Ekle</a>
-        <a class="pages" href="history.html">Okuma Geçmişi</a>
+        <a class="pages" href="../kitapligim/library.html">Kitaplığım</a>
+        <a class="pages" href="../kitap-detayi/details.html">Kitap Detayı</a>
+        <a class="pages" href="../kitap-ekle/add-book.html">Kitap Ekle</a>
+        <a class="pages" href="../okuma-gecmisi/history.html">Okuma Geçmişi</a>
     </nav>
 
     <!-- Kitap rafı görseli -->
     <div class="kapak-alani">
-        <img class="kapak-resmi" src="kitap-rafi.jpg" alt="Kitap rafı">
+        <img class="kapak-resmi" src="../ortak/kitap-rafi.jpg" alt="Kitap rafı">
         <div class="kapak-yazi">
             <h1>Welcome to BOOKBOX</h1>
             <p>Okuduğun kitapları takip et, puanla ve yenilerini keşfet.</p>
@@ -43,9 +43,9 @@
     <div class="alt-bilgi">Bookbox &copy; 2026</div>
 
     <!-- Ortak kitap listesi -->
-    <script src="books.js"></script>
-    <script src="reviews.js"></script>
-    <script src="ortak.js"></script>
+    <script src="../ortak/books.js"></script>
+    <script src="../ortak/reviews.js"></script>
+    <script src="../ortak/ortak.js"></script>
     <script>
         // Kitapları puana göre büyükten küçüğe sırala.
         // slice() kopya alır, böylece books dizisinin kendi sırası bozulmaz.
@@ -74,7 +74,7 @@
                 }
 
                 kitapHtml =
-                    '<a class="kitap" href="details.html?id=' + kitap.id + '">' +
+                    '<a class="kitap" href="' + detayAdresi(kitap.id) + '">' +
                         kapak +
                         '<div class="kitap-ozet">' + kitap.summary + '</div>' +
                     '</a>';

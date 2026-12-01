@@ -88,3 +88,15 @@ const reviews = {
     { name: "Koray", rating: 3.5, text: "Özgür irade üzerine çarpıcı bir kitap ama herkese göre değil." }
   ]
 };
+
+// BENİM İNCELEMELERİM - okuduğum kitaplar için kendi ağzımdan yazılmış hazır incelemeler.
+// Detay sayfasında "senin incelemen" olarak görünür, oradan düzenlenip silinebilir.
+// Düzenlenen ya da silinen inceleme tarayıcıda saklanır ve buradakinin yerine geçer.
+const benimIncelemeler = {
+  // Pal Sokağı Çocukları
+  2: { name: "Ben", rating: 5, text: "Çocukken okuduğumda sadece bir arsa kavgası sanmıştım. Şimdi okuyunca Nemeçek'in bu kadar küçük yaşta gösterdiği sadakat beni çok etkiledi. Son sayfalarda gözlerim doldu." },
+  // Fahrenheit 451
+  5: { name: "Ben", rating: 4, text: "Kitap yakılan bir dünya fikri korkutucu ama asıl beni düşündüren, insanların kitapları kendi istekleriyle bırakmış olmasıydı. Bazı bölümlerin dili biraz ağırdı, yine de bitirince telefonumu bırakıp kitap okumak istedim." },
+  // Tanrıların Açlığı
+  12: { name: "Ben", rating: 4.5, text: "Uzun bir kitap ama hiç sıkılmadım. Orka'nın bölümleri yine en sevdiklerimdi, Varg'ın Kan Yeminliler arasında büyümesi de çok iyi yazılmış. Üçüncü kitabı merakla bekliyorum." }
+};

@@ -106,7 +106,7 @@ function kitapKaydet(olay) {
     return;
   }
 
-  location.href = "details.html?id=" + yeni.id;   // eklenen kitabın sayfasına git
+  location.href = detayAdresi(yeni.id);   // eklenen kitabın sayfasına git
 }
 
 durumlariGoster();

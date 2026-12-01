@@ -1,0 +1,149 @@
+/* history.html'e özel stiller. Ortak stiller (arka plan, menü, yıldızlar, alt bilgi) style.css içinde. */
+
+/* Üstteki sayı kutuları */
+.ozet-kutular{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+.ozet-kutu{
+    flex: 1 1 150px;
+    background-color: #fff8ee;
+    border: 2px solid #5a2d0c;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+    color: #5a2d0c;
+}
+.ozet-kutu b{
+    display: block;
+    font-size: 30px;
+    color: #333;
+}
+
+/* Bir kitap: solda kapak, sağda bilgiler */
+.gecmis-kart{
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background-color: #fff8ee;
+    border: 2px solid #5a2d0c;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+.gecmis-kapak{
+    width: 110px;
+    flex-shrink: 0;            /* kapak daralmasın */
+    aspect-ratio: 2 / 3;
+    display: block;
+}
+.gecmis-kapak img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px 6px 6px 2px;
+    box-shadow: 4px 0 6px rgba(0, 0, 0, 0.4);
+}
+.gecmis-kapak .bos-kapak{
+    font-size: 13px;
+    padding: 5px;
+}
+.gecmis-metin{
+    flex: 1;
+    min-width: 0;
+}
+.gecmis-metin p{
+    margin: 0 0 8px 0;
+}
+.gecmis-ad{
+    font-size: 20px;
+    font-weight: bold;
+}
+.gecmis-ad a{
+    color: #333;
+    text-decoration: none;
+}
+.gecmis-ad a:hover{
+    text-decoration: underline;
+}
+.gecmis-yazar{
+    color: #5a2d0c;
+}
+.gecmis-ozet{
+    font-size: 14px;
+}
+.rozet-okuyorum{
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    background-color: #fde2a7;
+    color: #7a4a00;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Benim incelemem */
+.incelemem{
+    border-left: 6px solid saddlebrown;
+    padding-left: 12px;
+    margin: 12px 0;
+}
+.incelemem-yorum{
+    white-space: pre-line;         /* satır atlamaları görünsün */
+    overflow-wrap: break-word;
+    line-height: 1.5;
+}
+.incelemem-yok{
+    color: #5a2d0c;
+    font-style: italic;
+}
+.dugme{
+    display: inline-block;
+    padding: 8px 14px;
+    border: 2px solid #5a2d0c;
+    border-radius: 5px;
+    color: #5a2d0c;
+    text-decoration: none;
+    font-size: 14px;
+}
+.dugme:hover{
+    background-color: saddlebrown;
+    color: white;
+}
+
+.bos{
+    padding: 20px;
+    text-align: center;
+    color: #5a2d0c;
+    border: 2px dashed #5a2d0c;
+    border-radius: 6px;
+}
+
+/* Küçük ekranda kapak küçülür */
+@media (max-width: 900px) {
+    .ozet-kutular{
+        gap: 8px;
+    }
+    .ozet-kutu{
+        flex-basis: 0;       /* üç kutu yan yana sığsın */
+        padding: 10px 5px;
+        font-size: 13px;
+    }
+    .ozet-kutu b{
+        font-size: 22px;
+    }
+    .gecmis-kart{
+        gap: 12px;
+        padding: 12px;
+    }
+    .gecmis-kapak{
+        width: 80px;
+    }
+    .gecmis-ad{
+        font-size: 17px;
+    }
+}

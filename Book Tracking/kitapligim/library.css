@@ -4,7 +4,7 @@
 
 /* Arama, filtre, görünüm düğmeleri */
 .arac-cubugu { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
-.arac-cubugu input, .arac-cubugu select { padding: 10px 12px; border: 2px solid #5a2d0c; border-radius: 4px;
+.arac-cubugu input { padding: 10px 12px; border: 2px solid #5a2d0c; border-radius: 4px;
     font-size: 15px; background: #fff8ee; }
 .arac-cubugu input { flex: 1 1 220px; }
 .gorunum { display: flex; border: 2px solid #5a2d0c; border-radius: 4px; overflow: hidden; }

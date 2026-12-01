@@ -11,6 +11,12 @@ function yildizGoster(puan) {
          '</span> ' + puan + ' / 5';
 }
 
+// Bir kitabın detay sayfasının adresi. Bütün sayfalar klasörlerinde olduğu için "../" ile başlar.
+// Klasör adı değişirse sadece burayı düzeltmek yeter.
+function detayAdresi(id) {
+  return "../kitap-detayi/details.html?id=" + id;
+}
+
 // Okuma durumu tarayıcıda saklanır, sayfa kapanınca kaybolmaz
 function durumKaydet(id, durum) {
   try {
@@ -71,11 +77,16 @@ try {
 }
 
 // Kullanıcının bu kitaba yazdığı incelemeyi verir, yoksa null
+// Tarayıcıda kayıt yoksa reviews.js'teki hazır incelemeye bakılır
 function incelemeOku(id) {
   try {
-    return JSON.parse(localStorage.getItem("inceleme-" + id));   // yazıyı tekrar nesneye çevirir
+    let kayitli = localStorage.getItem("inceleme-" + id);
+    if (kayitli == null) {
+      return benimIncelemeler[id] || null;
+    }
+    return JSON.parse(kayitli);   // yazıyı tekrar nesneye çevirir ("null" yazısı silinmiş demek)
   } catch (hata) {
-    return null;
+    return benimIncelemeler[id] || null;
   }
 }
 
