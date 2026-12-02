@@ -5,87 +5,87 @@
 const reviews = {
   // Kızıl Yükseliş
   1: [
-    { name: "Elif", rating: 5, text: "İlk bölümler biraz yavaş ama Enstitü kısmı başlayınca elimden bırakamadım." },
-    { name: "Mert", rating: 4.5, text: "Kast sistemi çok iyi düşünülmüş. Darrow'un iki dünya arasında kalması etkileyici." },
-    { name: "Zeynep", rating: 4, text: "Temposu yüksek ve sürükleyici. Karakter sayısı fazla olduğu için bazen karıştırdım." }
+    { name: "Elif", rating: 5, text: "The first chapters are a bit slow, but once the Institute part started I couldn't put it down." },
+    { name: "Mert", rating: 4.5, text: "The caste system is very well thought out. Darrow being caught between two worlds is moving." },
+    { name: "Zeynep", rating: 4, text: "Fast-paced and gripping. With so many characters, I got them mixed up at times." }
   ],
   // Pal Sokağı Çocukları
   2: [
-    { name: "Ayşe", rating: 5, text: "Çocukken okumuştum, yıllar sonra yine aynı şekilde duygulandım." },
-    { name: "Burak", rating: 4.5, text: "Nemeçek edebiyatın en güzel karakterlerinden biri. Kısa ama çok etkili." },
-    { name: "Deniz", rating: 4.5, text: "Çocukların ciddiyeti ve dostlukları çok içten anlatılmış." }
+    { name: "Ayşe", rating: 5, text: "I read it as a child, and years later I was moved in exactly the same way." },
+    { name: "Burak", rating: 4.5, text: "Nemecsek is one of the best characters in literature. Short but very powerful." },
+    { name: "Deniz", rating: 4.5, text: "The children's seriousness and their friendship are portrayed very sincerely." }
   ],
   // 1984
   3: [
-    { name: "Kerem", rating: 5, text: "Yazıldığı tarihe inanmak zor, bugün bile çok güncel." },
-    { name: "Selin", rating: 5, text: "Okurken rahatsız eden ama mutlaka okunması gereken bir kitap." },
-    { name: "Ozan", rating: 4.5, text: "Ortasındaki uzun açıklama bölümü yavaşlatıyor ama sonu sarsıcı." }
+    { name: "Kerem", rating: 5, text: "Hard to believe when it was written, it's still very relevant today." },
+    { name: "Selin", rating: 5, text: "A disturbing book, but one that absolutely must be read." },
+    { name: "Ozan", rating: 4.5, text: "The long explanatory section in the middle slows it down, but the ending is shocking." }
   ],
   // Hayvan Çiftliği
   4: [
-    { name: "Cem", rating: 5, text: "Bir oturuşta bitti. Boxer'a çok üzüldüm." },
-    { name: "Melis", rating: 4.5, text: "Basit bir dille bu kadar çok şey anlatması harika." },
-    { name: "Hakan", rating: 4, text: "Mesajı çok net, güçlü bir taşlama. Biraz daha uzun olmasını isterdim." }
+    { name: "Cem", rating: 5, text: "Finished it in one sitting. I felt so sorry for Boxer." },
+    { name: "Melis", rating: 4.5, text: "It's wonderful how much it conveys in such simple language." },
+    { name: "Hakan", rating: 4, text: "The message is very clear, a powerful satire. I wish it had been a bit longer." }
   ],
   // Fahrenheit 451
   5: [
-    { name: "Naz", rating: 4.5, text: "Kitapları seven herkesin içi acıyarak okuyacağı bir hikâye." },
-    { name: "Emre", rating: 4, text: "Fikri çok güçlü, anlatımı yer yer şiir gibi." },
-    { name: "İrem", rating: 3.5, text: "Konusunu sevdim ama bazı betimlemeler bana ağır geldi." }
+    { name: "Naz", rating: 4.5, text: "A story that everyone who loves books will read with an aching heart." },
+    { name: "Emre", rating: 4, text: "The idea is very strong, and the writing is almost poetic in places." },
+    { name: "İrem", rating: 3.5, text: "I liked the subject but some of the descriptions felt heavy to me." }
   ],
   // Hababam Sınıfı
   6: [
-    { name: "Fatma", rating: 4.5, text: "Filmini ezbere biliyordum, kitabı da en az onun kadar eğlenceli." },
-    { name: "Yusuf", rating: 4, text: "Kısa bölümler hâlinde olduğu için çok rahat okunuyor." },
-    { name: "Berk", rating: 3.5, text: "Komik ama filmden oldukça farklı, onu bilerek okumak lazım." }
+    { name: "Fatma", rating: 4.5, text: "I knew the movie by heart, and the book is at least as fun." },
+    { name: "Yusuf", rating: 4, text: "It reads very easily because it comes in short chapters." },
+    { name: "Berk", rating: 3.5, text: "Funny, but quite different from the movie; you have to read it knowing that." }
   ],
   // Suç ve Ceza
   7: [
-    { name: "Derya", rating: 5, text: "Raskolnikov'un zihninin içindeymiş gibi hissettim. Başyapıt." },
-    { name: "Umut", rating: 4.5, text: "Porfiri ile olan konuşmalar kitabın en iyi bölümleri." },
-    { name: "Gizem", rating: 4.5, text: "Rus isimlerine alışmak zaman alıyor ama kesinlikle değiyor." }
+    { name: "Derya", rating: 5, text: "I felt like I was inside Raskolnikov's mind. A masterpiece." },
+    { name: "Umut", rating: 4.5, text: "The conversations with Porfiry are the best parts of the book." },
+    { name: "Gizem", rating: 4.5, text: "It takes time to get used to the Russian names but it's absolutely worth it." }
   ],
   // Simyacı
   8: [
-    { name: "Pelin", rating: 4, text: "Doğru zamanda okuyunca insana umut veriyor." },
-    { name: "Arda", rating: 2.5, text: "Güzel bir masal ama verdiği mesajları fazla tekrarlıyor." },
-    { name: "Sude", rating: 4, text: "Sade ve akıcı. Altını çizdiğim çok cümle oldu." }
+    { name: "Pelin", rating: 4, text: "When you read it at the right time, it gives you hope." },
+    { name: "Arda", rating: 2.5, text: "A nice fable, but it repeats its messages too much." },
+    { name: "Sude", rating: 4, text: "Simple and fluent. I underlined many sentences." }
   ],
   // Son Dilek
   9: [
-    { name: "Kaan", rating: 5, text: "Oyunları oynadıktan sonra okudum, Geralt'ın dünyasına buradan girmek çok keyifliydi." },
-    { name: "Ece", rating: 4.5, text: "Masalların karanlık hâlleri harika. En sevdiğim öykü kitaba adını veren Son Dilek oldu." },
-    { name: "Tolga", rating: 4.5, text: "Diyaloglar esprili ve zekice, seriye başlamak için doğru kitap." }
+    { name: "Kaan", rating: 5, text: "I read it after playing the games, and entering Geralt's world from here was a joy." },
+    { name: "Ece", rating: 4.5, text: "The dark versions of the tales are great. My favorite story was the title story, Son Dilek." },
+    { name: "Tolga", rating: 4.5, text: "The dialogues are witty and clever, the right book to start the series." }
   ],
   // Kader Kılıcı
   10: [
-    { name: "Onur", rating: 5, text: "Geralt ile Ciri'nin hikâyesi beni çok duygulandırdı." },
-    { name: "Buse", rating: 4.5, text: "İlk kitaptan bile daha olgun ve duygusal buldum." },
-    { name: "Efe", rating: 4, text: "Bir iki öykü diğerlerine göre zayıf ama finali çok güçlü." }
+    { name: "Onur", rating: 5, text: "The story of Geralt and Ciri moved me deeply." },
+    { name: "Buse", rating: 4.5, text: "I found it even more mature and emotional than the first book." },
+    { name: "Efe", rating: 4, text: "One or two stories are weaker than the others, but the finale is very strong." }
   ],
   // Tanrıların Gölgesi
   11: [
-    { name: "Barış", rating: 5, text: "Orka son yıllarda okuduğum en iyi fantastik karakter." },
-    { name: "Aslı", rating: 4, text: "Viking atmosferi müthiş, dövüş sahneleri film gibi." },
-    { name: "Serkan", rating: 3, text: "Terimlere alışmak zor, başları yavaş. Son yüz sayfa ise soluksuz." }
+    { name: "Barış", rating: 5, text: "Orka is the best fantasy character I've read in recent years." },
+    { name: "Aslı", rating: 4, text: "The Viking atmosphere is amazing, the fight scenes are like a movie." },
+    { name: "Serkan", rating: 3, text: "Hard to get used to the terms, and the beginning is slow. The last hundred pages are breathless, though." }
   ],
   // Tanrıların Açlığı
   12: [
-    { name: "Cansu", rating: 5, text: "İkinci kitap sendromu yok, ilkinden bile iyi." },
-    { name: "Doruk", rating: 4.5, text: "Yeni karakterlerin gözünden okumak dünyayı büyütmüş." },
-    { name: "Nehir", rating: 4, text: "Biraz uzun ama son bölümler için her sayfasına değer." }
+    { name: "Cansu", rating: 5, text: "No second-book syndrome, it's even better than the first." },
+    { name: "Doruk", rating: 4.5, text: "Reading through the eyes of the new characters has expanded the world." },
+    { name: "Nehir", rating: 4, text: "A bit long, but every page is worth it for the final chapters." }
   ],
   // Yaşamak
   13: [
-    { name: "Hande", rating: 5, text: "Bitirdikten sonra uzun süre hiçbir şey okuyamadım." },
-    { name: "Volkan", rating: 5, text: "Bu kadar sade bir dille bu kadar derin bir acı anlatılabilir mi?" },
-    { name: "Tuğçe", rating: 5, text: "Çok hüzünlü, ama tuhaf bir şekilde insana yaşama gücü veriyor." }
+    { name: "Hande", rating: 5, text: "After finishing it, I couldn't read anything for a long time." },
+    { name: "Volkan", rating: 5, text: "Can such deep pain really be told in such plain language?" },
+    { name: "Tuğçe", rating: 5, text: "So sad, but strangely it gives you the strength to live." }
   ],
   // Otomatik Portakal
   14: [
-    { name: "Alp", rating: 4.5, text: "Dili başta zorluyor ama sonra insanı içine çekiyor." },
-    { name: "Yağmur", rating: 2.5, text: "Şiddet sahneleri rahatsız edici, yine de düşündürüyor." },
-    { name: "Koray", rating: 3.5, text: "Özgür irade üzerine çarpıcı bir kitap ama herkese göre değil." }
+    { name: "Alp", rating: 4.5, text: "The language is hard at first, but then it pulls you in." },
+    { name: "Yağmur", rating: 2.5, text: "The violent scenes are disturbing, yet it still makes you think." },
+    { name: "Koray", rating: 3.5, text: "A striking book on free will, but not for everyone." }
   ]
 };
 
@@ -94,9 +94,9 @@ const reviews = {
 // Düzenlenen ya da silinen inceleme tarayıcıda saklanır ve buradakinin yerine geçer.
 const benimIncelemeler = {
   // Pal Sokağı Çocukları
-  2: { name: "Ben", rating: 5, text: "Çocukken okuduğumda sadece bir arsa kavgası sanmıştım. Şimdi okuyunca Nemeçek'in bu kadar küçük yaşta gösterdiği sadakat beni çok etkiledi. Son sayfalarda gözlerim doldu." },
+  2: { name: "Me", rating: 5, text: "When I read it as a child, I thought it was just a fight over a lot. Reading it now, I was deeply moved by how much loyalty Nemecsek showed at such a young age. My eyes filled with tears on the last pages." },
   // Fahrenheit 451
-  5: { name: "Ben", rating: 4, text: "Kitap yakılan bir dünya fikri korkutucu ama asıl beni düşündüren, insanların kitapları kendi istekleriyle bırakmış olmasıydı. Bazı bölümlerin dili biraz ağırdı, yine de bitirince telefonumu bırakıp kitap okumak istedim." },
+  5: { name: "Me", rating: 4, text: "The idea of a world where books are burned is frightening, but what really made me think was that people had given up books of their own accord. The language of some chapters was a bit heavy, but when I finished I wanted to put down my phone and read a book." },
   // Tanrıların Açlığı
-  12: { name: "Ben", rating: 4.5, text: "Uzun bir kitap ama hiç sıkılmadım. Orka'nın bölümleri yine en sevdiklerimdi, Varg'ın Kan Yeminliler arasında büyümesi de çok iyi yazılmış. Üçüncü kitabı merakla bekliyorum." }
+  12: { name: "Me", rating: 4.5, text: "It's a long book but I never got bored. Orka's chapters were again my favorites, and Varg's growing up among the Blood-Sworn is very well written. I'm eagerly waiting for the third book." }
 };

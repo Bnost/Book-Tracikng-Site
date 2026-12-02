@@ -24,12 +24,12 @@ function render() {
     (b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q))
   );
 
-  countLabel.textContent = "Gösterilen: " + shown.length + " / " + allBooks.length + " kitap";
+  countLabel.textContent = "Showing: " + shown.length + " / " + allBooks.length + " books";
   container.className = view === "cards" ? "kart-izgara" : "liste";
   container.innerHTML = "";
 
   if (shown.length === 0) {
-    container.innerHTML = '<p class="bos">Burada gösterilecek kitap yok. Aramayı temizle veya başka bir durum seç.</p>';
+    container.innerHTML = '<p class="bos">There are no books to show here. Clear the search or pick another status.</p>';
     return;
   }
 
@@ -48,7 +48,7 @@ function render() {
       '<div class="metin">' +
         '<p class="ad">' + b.title + '</p>' +
         '<p class="yazar">' + b.author + '</p>' +
-        '<p class="bilgi">' + b.genre + ', ' + b.pages + ' sayfa</p>' +
+        '<p class="bilgi">' + b.genre + ', ' + b.pages + ' pages</p>' +
         '<p class="puan">' + yildizGoster(b.rating) + '</p>' +
         '<span class="rozet ' + statusClass(b.status) + '">' + b.status + '</span>' +
         '<p class="ozet">' + b.summary + '</p>' +

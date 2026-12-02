@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">  <!-- Turkce karakterleri kullanmak icin. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Sayfayı telefon ekranına göre ölçekle -->
@@ -12,32 +12,32 @@
     <!-- Herkesin sayfasında aynı olan menü(üstteki bar) -->
     <nav class="page-select">
         <a class="logo" href="../ana-sayfa/index.html">Bookbox</a>
-        <a class="pages aktif" href="library.html">Kitaplığım</a>
-        <a class="pages" href="../kitap-detayi/details.html">Kitap Detayı</a>
-        <a class="pages" href="../kitap-ekle/add-book.html">Kitap Ekle</a>
-        <a class="pages" href="../okuma-gecmisi/history.html">Okuma Geçmişi</a>
+        <a class="pages aktif" href="library.html">My Library</a>
+        <a class="pages" href="../kitap-detayi/details.html">Book Details</a>
+        <a class="pages" href="../kitap-ekle/add-book.html">Add Book</a>
+        <a class="pages" href="../okuma-gecmisi/history.html">Reading History</a>
     </nav>
 
     <!-- Kitap rafı görseli (ana sayfayla aynı) -->
     <div class="kapak-alani">
-        <img class="kapak-resmi" src="../ortak/kitap-rafi.jpg" alt="Kitap rafı">
+        <img class="kapak-resmi" src="../ortak/kitap-rafi.jpg" alt="Bookshelf">
     </div>
 
     <main class="bolum">
-        <h1>Kitaplığım</h1>
-        <p class="giris">Bütün kitaplarını burada gör. Ayrıntıları için bir kitaba tıkla.</p>
+        <h1>My Library</h1>
+        <p class="giris">See all your books here. Click a book for details.</p>
 
         <div class="arac-cubugu">
-            <input type="search" id="search" placeholder="Kitap adı veya yazar ara" aria-label="Kitap ara">
-            <div class="gorunum" role="group" aria-label="Duruma göre göster">
-                <button type="button" data-durum="all" aria-pressed="true">Tümü</button>
-                <button type="button" data-durum="Okundu" aria-pressed="false">Okundu</button>
-                <button type="button" data-durum="Okuyorum" aria-pressed="false">Okuyorum</button>
-                <button type="button" data-durum="Okunacak" aria-pressed="false">Okunacak</button>
+            <input type="search" id="search" placeholder="Search by title or author" aria-label="Search books">
+            <div class="gorunum" role="group" aria-label="Filter by status">
+                <button type="button" data-durum="all" aria-pressed="true">All</button>
+                <button type="button" data-durum="Read" aria-pressed="false">Read</button>
+                <button type="button" data-durum="Reading" aria-pressed="false">Reading</button>
+                <button type="button" data-durum="To Read" aria-pressed="false">To Read</button>
             </div>
             <div class="gorunum">
-                <button type="button" data-view="cards" aria-pressed="true">Kartlar</button>
-                <button type="button" data-view="list" aria-pressed="false">Liste</button>
+                <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+                <button type="button" data-view="list" aria-pressed="false">List</button>
             </div>
         </div>
 

@@ -24,9 +24,9 @@
 .ozet { margin: 8px 0 0; font-size: 13px; }
 
 .rozet { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; margin-top: 6px; }
-.durum-okunacak { background: #e9d8bf; color: #5a2d0c; }
-.durum-okuyorum { background: #fde2a7; color: #7a4a00; }
-.durum-okundu { background: #cfe8cf; color: #1f5a2a; }
+.durum-to-read { background: #e9d8bf; color: #5a2d0c; }
+.durum-reading { background: #fde2a7; color: #7a4a00; }
+.durum-read { background: #cfe8cf; color: #1f5a2a; }
 
 /* Kart görünümü */
 .kart-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 28px 22px; }

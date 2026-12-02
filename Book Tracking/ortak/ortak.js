@@ -4,7 +4,7 @@
 // genişliği puana göre kesilir: 4.5 puan = %90 genişlik = 4 buçuk yıldız.
 function yildizGoster(puan) {
   if (puan == 0) {
-    return "Henüz puanlanmadı";
+    return "Not rated yet";
   }
   return '<span class="yildizlar">★★★★★' +
            '<span class="yildiz-dolu" style="width: ' + (puan / 5 * 100) + '%">★★★★★</span>' +
@@ -45,6 +45,9 @@ function temizle(metin) {
     .replaceAll('"', "&quot;");
 }
 
+// Eski Türkçe durum değerlerini yeni İngilizce karşılıklarına çevirir (tarayıcıda eskiden kaydedilmiş veriler için)
+const eskiDurumlar = { "Okundu": "Read", "Okunacak": "To Read", "Okuyorum": "Reading" };
+
 // Eklenen kitapları books dizisine kat: bütün sayfalarda görünürler
 let eklenenler = eklenenleriOku();
 for (let i = 0; i < eklenenler.length; i++) {
@@ -53,6 +56,12 @@ for (let i = 0; i < eklenenler.length; i++) {
   kitap.author = temizle(kitap.author);
   kitap.summary = temizle(kitap.summary);
   kitap.description = temizle(kitap.description);
+  if (eskiDurumlar[kitap.status]) {
+    kitap.status = eskiDurumlar[kitap.status];
+  }
+  if (kitap.genre == "Diğer") {
+    kitap.genre = "Other";
+  }
   kitap.eklendi = true;   // kullanıcının eklediği kitap: silinebilir
   books.push(kitap);
 }
@@ -69,6 +78,9 @@ try {
   for (let i = 0; i < books.length; i++) {
     let kayitli = localStorage.getItem("durum-" + books[i].id);
     if (kayitli != null) {
+      if (eskiDurumlar[kayitli]) {
+        kayitli = eskiDurumlar[kayitli];
+      }
       books[i].status = kayitli;
     }
   }
