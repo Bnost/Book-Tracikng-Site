@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,15 +12,15 @@
     <!-- Herkesin sayfasında aynı olan menü -->
     <nav class="page-select">
         <a class="logo" href="../ana-sayfa/index.html">Bookbox</a>
-        <a class="pages" href="../kitapligim/library.html">Kitaplığım</a>
-        <a class="pages" href="../kitap-detayi/details.html">Kitap Detayı</a>
-        <a class="pages aktif" href="add-book.html">Kitap Ekle</a>
-        <a class="pages" href="../okuma-gecmisi/history.html">Okuma Geçmişi</a>
+        <a class="pages" href="../kitapligim/library.html">My Library</a>
+        <a class="pages" href="../kitap-detayi/details.html">Book Details</a>
+        <a class="pages aktif" href="add-book.html">Add Book</a>
+        <a class="pages" href="../okuma-gecmisi/history.html">Reading History</a>
     </nav>
 
     <!-- Kitap rafı görseli (ana sayfayla aynı) -->
     <div class="kapak-alani">
-        <img class="kapak-resmi" src="../ortak/kitap-rafi.jpg" alt="Kitap rafı">
+        <img class="kapak-resmi" src="../ortak/kitap-rafi.jpg" alt="Bookshelf">
     </div>
 
     <main class="bolum">
@@ -28,34 +28,34 @@
         <div class="detay-kapsayici">
             <div class="buyuk-kapak">
                 <label class="kapak-sec">
-                    <input type="file" id="kapak-dosya" accept="image/*" aria-label="Kapak resmi seç" onchange="kapakSec()">
-                    <img id="kapak-onizleme" alt="Seçilen kapak" hidden>
-                    <span id="kapak-arti"><span class="arti">+</span>Kapak resmi ekle</span>
+                    <input type="file" id="kapak-dosya" accept="image/*" aria-label="Choose cover image" onchange="kapakSec()">
+                    <img id="kapak-onizleme" alt="Selected cover" hidden>
+                    <span id="kapak-arti"><span class="arti">+</span>Add cover image</span>
                 </label>
             </div>
 
             <div class="bilgiler">
-                <h1>Kitap Ekle</h1>
+                <h1>Add Book</h1>
                 <form class="kitap-form" onsubmit="kitapKaydet(event)">
-                    <label for="ad">Kitap adı</label>
+                    <label for="ad">Book title</label>
                     <input type="text" id="ad" maxlength="100" required>
 
-                    <label for="yazar">Yazar</label>
+                    <label for="yazar">Author</label>
                     <input type="text" id="yazar" maxlength="100" required>
 
-                    <label for="sayfa">Sayfa sayısı</label>
+                    <label for="sayfa">Number of pages</label>
                     <input type="number" id="sayfa" min="1" max="20000" step="1" required>
 
-                    <label for="ozet">Özet</label>
+                    <label for="ozet">Summary</label>
                     <textarea id="ozet" rows="7" maxlength="3000" required></textarea>
 
                     <p id="hata" role="alert"></p>
-                    <button type="submit" class="durum secili" id="kaydet">Kitabı Ekle</button>
+                    <button type="submit" class="durum secili" id="kaydet">Add Book</button>
                 </form>
             </div>
 
             <div class="durum-sutunu">
-                <h2>Durum</h2>
+                <h2>Status</h2>
                 <div class="durumlar" id="durumlar"></div>
             </div>
         </div>

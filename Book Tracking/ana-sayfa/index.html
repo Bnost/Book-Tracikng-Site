@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,24 +12,24 @@
     <!-- Herkesin sayfasında aynı olacak menü. Bookbox'a tıklayınca ana sayfaya döner -->
     <nav class="page-select">
         <a class="logo" href="index.html">Bookbox</a>
-        <a class="pages" href="../kitapligim/library.html">Kitaplığım</a>
-        <a class="pages" href="../kitap-detayi/details.html">Kitap Detayı</a>
-        <a class="pages" href="../kitap-ekle/add-book.html">Kitap Ekle</a>
-        <a class="pages" href="../okuma-gecmisi/history.html">Okuma Geçmişi</a>
+        <a class="pages" href="../kitapligim/library.html">My Library</a>
+        <a class="pages" href="../kitap-detayi/details.html">Book Details</a>
+        <a class="pages" href="../kitap-ekle/add-book.html">Add Book</a>
+        <a class="pages" href="../okuma-gecmisi/history.html">Reading History</a>
     </nav>
 
     <!-- Kitap rafı görseli -->
     <div class="kapak-alani">
-        <img class="kapak-resmi" src="../ortak/kitap-rafi.jpg" alt="Kitap rafı">
+        <img class="kapak-resmi" src="../ortak/kitap-rafi.jpg" alt="Bookshelf">
         <div class="kapak-yazi">
             <h1>Welcome to BOOKBOX</h1>
-            <p>Okuduğun kitapları takip et, puanla ve yenilerini keşfet.</p>
+            <p>Track the books you read, rate them, and discover new ones.</p>
         </div>
     </div>
 
     <!-- Bu haftanın üst rafları: 2 raf x 5 kitap, puanı en yüksek 10 kitap books.js'ten gelir -->
     <div class="bolum">
-        <h2>Bu Haftanın Üst Rafları</h2>
+        <h2>This Week's Top Shelves</h2>
 
         <div class="raf" id="raf1"></div>
         <div class="raf-tahta"></div>
@@ -86,7 +86,7 @@
                     '</div>';
             } else {
                 // bu sırada kitap yoksa boş yer göster
-                kitapHtml = '<div class="bos-yer">Boş raf yeri</div>';
+                kitapHtml = '<div class="bos-yer">Empty shelf spot</div>';
                 etiketHtml = '<div class="etiket"></div>';
             }
 

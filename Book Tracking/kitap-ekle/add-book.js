@@ -1,7 +1,7 @@
 // add-book.html - kullanıcıdan kitap bilgilerini alır ve kaydeder
 
-let durumlar = ["Okundu", "Okunacak", "Okuyorum"];
-let seciliDurum = "Okunacak";
+let durumlar = ["Read", "To Read", "Reading"];
+let seciliDurum = "To Read";
 let kapakResmi = "";   // seçilen resim yazıya çevrilip burada tutulur
 
 // Sağdaki sütundaki düğmeleri çizer, seçili durum renkli olur
@@ -62,7 +62,7 @@ function kapakSec() {
   resim.onerror = function () {
     URL.revokeObjectURL(adres);
     document.getElementById("kapak-dosya").value = "";
-    hataGoster("Bu dosya resim olarak açılamadı. Başka bir resim seç.");
+    hataGoster("This file could not be opened as an image. Choose another image.");
     kaydet.disabled = false;
   };
 
@@ -78,7 +78,7 @@ function kitapKaydet(olay) {
     title: document.getElementById("ad").value.trim(),
     author: document.getElementById("yazar").value.trim(),
     pages: Number(document.getElementById("sayfa").value),
-    genre: "Diğer",
+    genre: "Other",
     status: seciliDurum,
     rating: 0,
     cover: kapakResmi,
@@ -92,7 +92,7 @@ function kitapKaydet(olay) {
   }
 
   if (yeni.title == "" || yeni.author == "" || ozet == "") {
-    hataGoster("Kitap adı, yazar ve özet boş bırakılamaz.");
+    hataGoster("Book title, author, and summary cannot be left empty.");
     return;
   }
 
@@ -102,7 +102,7 @@ function kitapKaydet(olay) {
   try {
     localStorage.setItem("eklenenKitaplar", JSON.stringify(liste));
   } catch (hata) {
-    hataGoster("Kitap kaydedilemedi: tarayıcının saklama alanı dolu ya da kapalı.");
+    hataGoster("The book could not be saved: the browser's storage is full or disabled.");
     return;
   }
 
