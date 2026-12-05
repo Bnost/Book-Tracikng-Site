@@ -29,8 +29,9 @@
 .durum-read { background: #cfe8cf; color: #1f5a2a; }
 
 /* Kart görünümü */
-.kart-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 28px 22px; }
-.kart-izgara .kitap-link { flex-direction: column; }
+.kart-izgara { display: flex; flex-wrap: wrap; gap: 28px 22px; }
+/* Bir satırda 5 kart: (genişlik - 4 boşluk) / 5. Ekran daraldıkça aşağıdaki @media'lar kart sayısını azaltır */
+.kart-izgara .kitap-link { flex-direction: column; flex: 0 0 calc((100% - 4 * 22px) / 5); }
 .kart-izgara .kapak { width: 100%; }
 .kart-izgara .kitap-link:hover .kapak { transform: translateY(-8px); }
 .kart-izgara .bos-kapak { font-size: 18px; }
@@ -49,4 +50,18 @@
 
 @media (max-width: 900px) {
     .bolum { padding: 20px 14px; }
+}
+
+/* Kart görünümünde ekran genişliğine göre bir satırdaki kart sayısı */
+@media (max-width: 997px) {
+    .kart-izgara .kitap-link { flex-basis: calc((100% - 3 * 22px) / 4); }
+}
+@media (max-width: 773px) {
+    .kart-izgara .kitap-link { flex-basis: calc((100% - 2 * 22px) / 3); }
+}
+@media (max-width: 581px) {
+    .kart-izgara .kitap-link { flex-basis: calc((100% - 22px) / 2); }
+}
+@media (max-width: 389px) {
+    .kart-izgara .kitap-link { flex-basis: 100%; }
 }
