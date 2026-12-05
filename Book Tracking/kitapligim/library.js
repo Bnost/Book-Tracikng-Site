@@ -2,46 +2,72 @@
 // books.js içindeki "books" dizisini kullanır (cover, summary dahil).
 const allBooks = alfabetikSirala(); // ortak.js: ada göre A'dan Z'ye
 
-const container = document.getElementById("book-container");
-const searchInput = document.getElementById("search");
+const container = document.querySelector("#book-container");
+const searchInput = document.querySelector("#search");
 const statusButtons = document.querySelectorAll("[data-durum]");
-const countLabel = document.getElementById("count");
+const countLabel = document.querySelector("#count");
 const viewButtons = document.querySelectorAll("[data-view]");
 
 let view = "cards";
 let status = "all"; // Tümü / Okundu / Okuyorum / Okunacak düğmelerinden biri
 
+// Okuma durumuna göre rozetin CSS sınıfı (renkleri library.css'te)
 function statusClass(status) {
-  return "durum-" + status.toLowerCase().replace(/\s+/g, "-").replace(/ı/g, "i");
+  if (status == "Read") {
+    return "durum-read";
+  } else if (status == "Reading") {
+    return "durum-reading";
+  } else {
+    return "durum-to-read";
+  }
+}
+
+// Kitap aramaya ve seçili duruma uyuyor mu?
+function kitapUyuyor(b, arama) {
+  if (status != "all" && b.status != status) {
+    return false;
+  }
+  let ad = b.title.toLowerCase();
+  let yazar = b.author.toLowerCase();
+  return ad.includes(arama) || yazar.includes(arama);
 }
 
 function render() {
-  const q = searchInput.value.trim().toLowerCase();
-  const st = status;
+  const arama = searchInput.value.trim().toLowerCase();
 
-  const shown = allBooks.filter(b =>
-    (st === "all" || b.status === st) &&
-    (b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q))
-  );
+  // Uyan kitapları yeni bir listeye topla
+  const shown = [];
+  for (const b of allBooks) {
+    if (kitapUyuyor(b, arama)) {
+      shown.push(b);
+    }
+  }
 
   countLabel.textContent = "Showing: " + shown.length + " / " + allBooks.length + " books";
-  container.className = view === "cards" ? "kart-izgara" : "liste";
+  if (view == "cards") {
+    container.className = "kart-izgara";
+  } else {
+    container.className = "liste";
+  }
   container.innerHTML = "";
 
-  if (shown.length === 0) {
+  if (shown.length == 0) {
     container.innerHTML = '<p class="bos">There are no books to show here. Clear the search or pick another status.</p>';
     return;
   }
 
-  shown.forEach(b => {
+  for (const b of shown) {
     const a = document.createElement("a");
     a.className = "kitap-link";
     a.href = detayAdresi(b.id); // detay sayfasına id ile gider
 
     // Kapak resmi varsa resmi, yoksa adının yazdığı kahverengi kapağı göster
-    const kapak = b.cover
-      ? '<img src="' + b.cover + '" alt="' + b.title + '">'
-      : '<div class="bos-kapak">' + b.title + '</div>';
+    let kapak;
+    if (b.cover) {
+      kapak = '<img src="' + b.cover + '" alt="' + b.title + '">';
+    } else {
+      kapak = '<div class="bos-kapak">' + b.title + '</div>';
+    }
 
     a.innerHTML =
       '<div class="kapak">' + kapak + '</div>' +
@@ -54,23 +80,40 @@ function render() {
         '<p class="ozet">' + b.summary + '</p>' +
       '</div>';
     container.appendChild(a);
-  });
+  }
 }
 
-viewButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    view = btn.dataset.view;
-    viewButtons.forEach(b => b.setAttribute("aria-pressed", b === btn));
-    render();
-  });
-});
+// Bir grup düğmeden tıklananı seçili yapar, diğerlerini seçili olmaktan çıkarır
+function secileniIsaretle(dugmeler, secilen) {
+  for (const d of dugmeler) {
+    if (d == secilen) {
+      d.setAttribute("aria-pressed", "true");
+    } else {
+      d.setAttribute("aria-pressed", "false");
+    }
+  }
+}
+
+function gorunumTiklandi(event) {
+  const btn = event.currentTarget;
+  view = btn.dataset.view;
+  secileniIsaretle(viewButtons, btn);
+  render();
+}
+
+function durumTiklandi(event) {
+  const btn = event.currentTarget;
+  status = btn.dataset.durum;
+  secileniIsaretle(statusButtons, btn);
+  render();
+}
+
+for (const btn of viewButtons) {
+  btn.addEventListener("click", gorunumTiklandi);
+}
+for (const btn of statusButtons) {
+  btn.addEventListener("click", durumTiklandi);
+}
 searchInput.addEventListener("input", render);
-statusButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    status = btn.dataset.durum;
-    statusButtons.forEach(b => b.setAttribute("aria-pressed", b === btn));
-    render();
-  });
-});
 
 render();
