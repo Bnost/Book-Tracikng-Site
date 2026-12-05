@@ -12,7 +12,7 @@ function durumlariGoster() {
     html = html + '<button type="button" class="durum' + (secili ? ' secili' : '') + '"' +
       ' aria-pressed="' + secili + '" onclick="durumSec(' + i + ')">' + durumlar[i] + '</button>';
   }
-  document.getElementById("durumlar").innerHTML = html;
+  document.querySelector("#durumlar").innerHTML = html;
 }
 
 function durumSec(sira) {
@@ -21,18 +21,18 @@ function durumSec(sira) {
 }
 
 function hataGoster(mesaj) {
-  document.getElementById("hata").textContent = mesaj;
+  document.querySelector("#hata").textContent = mesaj;
 }
 
 // Dosyadan resim seçilince çalışır
 function kapakSec() {
-  let dosya = document.getElementById("kapak-dosya").files[0];
+  let dosya = document.querySelector("#kapak-dosya").files[0];
   if (dosya == undefined) {
     return;   // dosya seçmeden kapatıldı
   }
   hataGoster("");
 
-  let kaydet = document.getElementById("kaydet");
+  let kaydet = document.querySelector("#kaydet");
   kaydet.disabled = true;   // resim hazır olana kadar kaydetme
 
   let resim = new Image();
@@ -53,15 +53,15 @@ function kapakSec() {
     kapakResmi = tuval.toDataURL("image/jpeg", 0.8);
     URL.revokeObjectURL(adres);
 
-    document.getElementById("kapak-onizleme").src = kapakResmi;
-    document.getElementById("kapak-onizleme").hidden = false;
-    document.getElementById("kapak-arti").hidden = true;
+    document.querySelector("#kapak-onizleme").src = kapakResmi;
+    document.querySelector("#kapak-onizleme").hidden = false;
+    document.querySelector("#kapak-arti").hidden = true;
     kaydet.disabled = false;
   };
 
   resim.onerror = function () {
     URL.revokeObjectURL(adres);
-    document.getElementById("kapak-dosya").value = "";
+    document.querySelector("#kapak-dosya").value = "";
     hataGoster("This file could not be opened as an image. Choose another image.");
     kaydet.disabled = false;
   };
@@ -72,12 +72,12 @@ function kapakSec() {
 function kitapKaydet(olay) {
   olay.preventDefault();   // form gönderilince sayfa yenilenmesin
 
-  let ozet = document.getElementById("ozet").value.trim();
+  let ozet = document.querySelector("#ozet").value.trim();
   let yeni = {
     id: Date.now(),   // o anki zaman: her kitapta farklı bir sayı olur
-    title: document.getElementById("ad").value.trim(),
-    author: document.getElementById("yazar").value.trim(),
-    pages: Number(document.getElementById("sayfa").value),
+    title: document.querySelector("#ad").value.trim(),
+    author: document.querySelector("#yazar").value.trim(),
+    pages: Number(document.querySelector("#sayfa").value),
     genre: "Other",
     status: seciliDurum,
     rating: 0,
@@ -110,3 +110,7 @@ function kitapKaydet(olay) {
 }
 
 durumlariGoster();
+
+// Kapak resmi seçilince ve form gönderilince çalışacak fonksiyonlar
+document.querySelector("#kapak-dosya").addEventListener("change", kapakSec);
+document.querySelector(".kitap-form").addEventListener("submit", kitapKaydet);
