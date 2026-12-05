@@ -147,3 +147,37 @@
         font-size: 17px;
     }
 }
+
+/* Bütün kitaplar tablosu - kartlarla aynı renkler */
+.tablo-kutu{
+    overflow-x: auto;          /* dar ekranda tablo yana kaydırılabilir */
+    margin-bottom: 20px;
+}
+.kitap-tablosu{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff8ee;
+    border: 2px solid #5a2d0c;
+    color: #333;
+}
+.kitap-tablosu th,
+.kitap-tablosu td{
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e0c9a6;
+}
+.kitap-tablosu th{
+    background-color: #5a2d0c;
+    color: white;
+}
+.kitap-tablosu td a{
+    color: #5a2d0c;
+    font-weight: bold;
+}
+.kitap-tablosu .sayi{
+    text-align: right;
+}
+.kitap-tablosu .toplam td{
+    font-weight: bold;
+    border-top: 2px solid #5a2d0c;
+}
