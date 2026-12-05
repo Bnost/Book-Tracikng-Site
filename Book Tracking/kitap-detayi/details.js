@@ -1,7 +1,7 @@
 // details.html - adresteki id'ye göre kitabı bulur ve gösterir (details.html?id=3 gibi)
 
 let id = new URLSearchParams(location.search).get("id");
-let alan = document.getElementById("detay");
+let alan = document.querySelector("#detay");
 let durumlar = ["Read", "To Read", "Reading"];
 let kitap = null;
 
@@ -19,7 +19,7 @@ function durumlariGoster() {
     html = html + '<button type="button" class="durum' + (secili ? ' secili' : '') + '"' +
       ' aria-pressed="' + secili + '" onclick="durumSec(' + i + ')">' + durumlar[i] + '</button>';
   }
-  document.getElementById("durumlar").innerHTML = html;
+  document.querySelector("#durumlar").innerHTML = html;
 }
 
 function durumSec(sira) {
@@ -34,7 +34,7 @@ let benimIncelemem = null;
 // Skoru yeniden hesaplar ve başlığın altında gösterir
 function skoruGuncelle() {
   kitap.rating = skorHesapla(kitap);
-  document.getElementById("kitap-skoru").innerHTML = yildizGoster(kitap.rating);
+  document.querySelector("#kitap-skoru").innerHTML = yildizGoster(kitap.rating);
 }
 
 function incelemeleriGoster() {
@@ -58,7 +58,7 @@ function incelemeleriGoster() {
         '<p>' + liste[i].text + '</p>' +
       '</div>';
   }
-  document.getElementById("incelemeler").innerHTML = html;
+  document.querySelector("#incelemeler").innerHTML = html;
 
   // Daha önce inceleme yazıldıysa onu, yazılmadıysa boş formu göster
   if (benimIncelemem != null) {
@@ -70,7 +70,7 @@ function incelemeleriGoster() {
 
 // Kaydedilmiş incelemeyi düzenle düğmesiyle gösterir
 function incelememiGoster() {
-  document.getElementById("benim-alanim").innerHTML =
+  document.querySelector("#benim-alanim").innerHTML =
     '<div class="inceleme benim">' +
       '<p class="inceleme-ust"><span><b id="benim-ad"></b> (your review)</span><span>' + yildizGoster(Number(benimIncelemem.rating)) + '</span></p>' +
       '<p class="benim-yorum" id="benim-yorum"></p>' +
@@ -81,8 +81,8 @@ function incelememiGoster() {
     '</div>';
 
   // Kullanıcının yazdığı metin textContent ile konur: içinde HTML olsa bile yazı olarak görünür
-  document.getElementById("benim-ad").textContent = benimIncelemem.name;
-  document.getElementById("benim-yorum").textContent = benimIncelemem.text;
+  document.querySelector("#benim-ad").textContent = benimIncelemem.name;
+  document.querySelector("#benim-yorum").textContent = benimIncelemem.text;
 }
 
 // İnceleme formu: yeni yazarken boş, düzenlerken dolu gelir
@@ -98,7 +98,7 @@ function formuGoster() {
       '</label>';
   }
 
-  document.getElementById("benim-alanim").innerHTML =
+  document.querySelector("#benim-alanim").innerHTML =
     '<form class="inceleme inceleme-form" onsubmit="incelemeKaydet(event)">' +
       '<h3>' + (duzenleniyor ? 'Edit your review' : 'Write a review') + '</h3>' +
       '<label for="form-ad">Display name</label>' +
@@ -118,9 +118,9 @@ function formuGoster() {
     '</form>';
 
   if (duzenleniyor) {
-    document.getElementById("form-ad").value = benimIncelemem.name;
+    document.querySelector("#form-ad").value = benimIncelemem.name;
     document.querySelector('input[name="puan"][value="' + benimIncelemem.rating + '"]').checked = true;
-    document.getElementById("form-yorum").value = benimIncelemem.text;
+    document.querySelector("#form-yorum").value = benimIncelemem.text;
   }
   yildizDoldur(seciliPuan());
 }
@@ -136,28 +136,28 @@ function seciliPuan() {
 
 // Formdaki yıldızları verilen puana kadar doldurur
 function yildizDoldur(puan) {
-  document.getElementById("form-yildiz").style.width = (puan / 5 * 100) + "%";
+  document.querySelector("#form-yildiz").style.width = (puan / 5 * 100) + "%";
 }
 
 function incelemeKaydet(olay) {
   olay.preventDefault();   // form gönderilince sayfa yenilenmesin
 
   let yeni = {
-    name: document.getElementById("form-ad").value.trim(),
+    name: document.querySelector("#form-ad").value.trim(),
     rating: seciliPuan(),
-    text: document.getElementById("form-yorum").value.trim()
+    text: document.querySelector("#form-yorum").value.trim()
   };
 
   // Sadece boşluk yazıldıysa kaydetme
   if (yeni.name == "" || yeni.text == "" || yeni.rating == 0) {
-    document.getElementById("form-hata").textContent = "Name, rating, and comment cannot be left empty.";
+    document.querySelector("#form-hata").textContent = "Name, rating, and comment cannot be left empty.";
     return;
   }
 
   try {
     localStorage.setItem("inceleme-" + kitap.id, JSON.stringify(yeni));
   } catch (hata) {
-    document.getElementById("form-hata").textContent = "The review could not be saved: the browser does not allow storage.";
+    document.querySelector("#form-hata").textContent = "The review could not be saved: the browser does not allow storage.";
     return;
   }
 
@@ -261,6 +261,6 @@ if (kitap == null) {
 
   // Okuma Geçmişi'nden "details.html?id=3#incelemeler" ile gelindiyse incelemelere in
   if (location.hash == "#incelemeler") {
-    document.getElementById("incelemeler").scrollIntoView();
+    document.querySelector("#incelemeler").scrollIntoView();
   }
 }
