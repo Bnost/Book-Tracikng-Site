@@ -6,6 +6,11 @@
     <title>Book Tracking | Home</title>
     <link rel="stylesheet" href="../ortak/style.css">
     <link rel="stylesheet" href="index.css">
+    <!-- defer: scriptler sayfa tamamen yüklendikten sonra, bu sırayla çalışır -->
+    <script src="../ortak/books.js" defer></script>
+    <script src="../ortak/reviews.js" defer></script>
+    <script src="../ortak/ortak.js" defer></script>
+    <script src="index.js" defer></script>
 </head>
 <body>
 
@@ -41,68 +46,5 @@
     </div>
 
     <div class="alt-bilgi">Bookbox &copy; 2026</div>
-
-    <!-- Ortak kitap listesi -->
-    <script src="../ortak/books.js"></script>
-    <script src="../ortak/reviews.js"></script>
-    <script src="../ortak/ortak.js"></script>
-    <script>
-        // Kitapları puana göre büyükten küçüğe sırala.
-        // slice() kopya alır, böylece books dizisinin kendi sırası bozulmaz.
-        // Puanı eşit olan kitaplar books.js'teki sırayla kalır.
-        let sirali = books.slice().sort(function (a, b) {
-            return b.rating - a.rating;
-        });
-
-        let raf1 = "", raf2 = "";
-        let etiket1 = "", etiket2 = "";
-
-        // Rafta 10 yer var: ilk 5'i üst rafa, sonraki 5'i alt rafa
-        for (let i = 0; i < 10; i++) {
-            let kitapHtml;
-            let etiketHtml;
-
-            if (i < sirali.length) {
-                let kitap = sirali[i];
-
-                // Kapak resmi varsa resmi, yoksa adının yazdığı kahverengi kapağı göster
-                let kapak;
-                if (kitap.cover != "") {
-                    kapak = '<img class="kitap-kapak" src="' + kitap.cover + '" alt="' + kitap.title + '">';
-                } else {
-                    kapak = '<div class="bos-kapak">' + kitap.title + '</div>';
-                }
-
-                kitapHtml =
-                    '<a class="kitap" href="' + detayAdresi(kitap.id) + '">' +
-                        kapak +
-                        '<div class="kitap-ozet">' + kitap.summary + '</div>' +
-                    '</a>';
-
-                etiketHtml =
-                    '<div class="etiket">' +
-                        '<p class="kitap-ad">' + kitap.title + '</p>' +
-                        '<p class="kitap-yazar">' + kitap.author + '</p>' +
-                    '</div>';
-            } else {
-                // bu sırada kitap yoksa boş yer göster
-                kitapHtml = '<div class="bos-yer">Empty shelf spot</div>';
-                etiketHtml = '<div class="etiket"></div>';
-            }
-
-            if (i < 5) {
-                raf1 = raf1 + kitapHtml;
-                etiket1 = etiket1 + etiketHtml;
-            } else {
-                raf2 = raf2 + kitapHtml;
-                etiket2 = etiket2 + etiketHtml;
-            }
-        }
-
-        document.getElementById("raf1").innerHTML = raf1;
-        document.getElementById("etiket1").innerHTML = etiket1;
-        document.getElementById("raf2").innerHTML = raf2;
-        document.getElementById("etiket2").innerHTML = etiket2;
-    </script>
 </body>
 </html>
