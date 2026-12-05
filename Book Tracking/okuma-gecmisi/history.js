@@ -87,4 +87,51 @@ for (let i = 0; i < okunanlar.length; i++) {
     '</div>';
 }
 
-document.getElementById("gecmis").innerHTML = html;
+// BÜTÜN KİTAPLAR TABLOSU - bütün kitapların bilgileri tek bir tabloda
+html = html + '<h2>All Books</h2>' +
+  '<div class="tablo-kutu">' +
+  '<table class="kitap-tablosu">' +
+    '<tr>' +
+      '<th>Title</th>' +
+      '<th>Author</th>' +
+      '<th>Genre</th>' +
+      '<th class="sayi">Pages</th>' +
+      '<th>Status</th>' +
+      '<th class="sayi">Rating</th>' +
+    '</tr>';
+
+for (let i = 0; i < kitaplar.length; i++) {
+  let k = kitaplar[i];
+  let puan = k.rating;
+  if (puan == 0) {
+    puan = "-";
+  }
+  html = html +
+    '<tr>' +
+      '<td><a href="' + detayAdresi(k.id) + '">' + k.title + '</a></td>' +
+      '<td>' + k.author + '</td>' +
+      '<td>' + k.genre + '</td>' +
+      '<td class="sayi">' + k.pages + '</td>' +
+      '<td>' + k.status + '</td>' +
+      '<td class="sayi">' + puan + '</td>' +
+    '</tr>';
+}
+
+// Tablonun en altında toplam sayfa sayısı
+let tumSayfalar = 0;
+for (let i = 0; i < kitaplar.length; i++) {
+  tumSayfalar = tumSayfalar + Number(kitaplar[i].pages);
+}
+html = html +
+    '<tr class="toplam">' +
+      '<td>Total: ' + kitaplar.length + ' books</td>' +
+      '<td></td>' +
+      '<td></td>' +
+      '<td class="sayi">' + tumSayfalar + '</td>' +
+      '<td></td>' +
+      '<td></td>' +
+    '</tr>' +
+  '</table>' +
+  '</div>';
+
+document.querySelector("#gecmis").innerHTML = html;
