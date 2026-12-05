@@ -6,6 +6,11 @@
     <title>Book Tracking | Add Book</title>
     <link rel="stylesheet" href="../ortak/style.css">
     <link rel="stylesheet" href="add-book.css">
+    <!-- defer: scriptler sayfa tamamen yüklendikten sonra, bu sırayla çalışır -->
+    <script src="../ortak/books.js" defer></script>
+    <script src="../ortak/reviews.js" defer></script>
+    <script src="../ortak/ortak.js" defer></script>
+    <script src="add-book.js" defer></script>
 </head>
 <body>
 
@@ -28,7 +33,7 @@
         <div class="detay-kapsayici">
             <div class="buyuk-kapak">
                 <label class="kapak-sec">
-                    <input type="file" id="kapak-dosya" accept="image/*" aria-label="Choose cover image" onchange="kapakSec()">
+                    <input type="file" id="kapak-dosya" accept="image/*" aria-label="Choose cover image">
                     <img id="kapak-onizleme" alt="Selected cover" hidden>
                     <span id="kapak-arti"><span class="arti">+</span>Add cover image</span>
                 </label>
@@ -36,7 +41,7 @@
 
             <div class="bilgiler">
                 <h1>Add Book</h1>
-                <form class="kitap-form" onsubmit="kitapKaydet(event)">
+                <form class="kitap-form">
                     <label for="ad">Book title</label>
                     <input type="text" id="ad" maxlength="100" required>
 
@@ -62,10 +67,5 @@
     </main>
 
     <div class="alt-bilgi">Bookbox &copy; 2026</div>
-
-    <script src="../ortak/books.js"></script>
-    <script src="../ortak/reviews.js"></script>
-    <script src="../ortak/ortak.js"></script>
-    <script src="add-book.js"></script>
 </body>
 </html>
