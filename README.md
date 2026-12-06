@@ -5,10 +5,10 @@ Users can browse books, see their details, add new books or reviews, and see the
 
 ## Group Members
 
- İbrahim Düşürge  2025555035 
- Recep Akti  2024555005 
- Berke Nergizli  2025555059 
- Furkan Çolak  2024555026 
+ - İbrahim Düşürge - 2025555035
+- Recep Akti - 2024555005
+- Berke Nergizli - 2025555059
+- Furkan Çolak - 2024555026
 
 ## Pages
 
