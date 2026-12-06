@@ -86,6 +86,18 @@ const reviews = {
     { name: "Alp", rating: 4.5, text: "The language is hard at first, but then it pulls you in." },
     { name: "Yağmur", rating: 2.5, text: "The violent scenes are disturbing, yet it still makes you think." },
     { name: "Koray", rating: 3.5, text: "A striking book on free will, but not for everyone." }
+  ],
+  // Satranç
+  19: [
+    { name: "Can", rating: 5, text: "Only about eighty pages, but I read it in one sitting. Dr. B.'s time in the hotel room is terrifying." },
+    { name: "Selin", rating: 4.5, text: "You don't need to know chess to enjoy it. It is really about what loneliness does to a person's mind." },
+    { name: "Emre", rating: 4, text: "The ending came too quickly for me, but the tension in the final game is excellent." }
+  ],
+  // Beyaz Diş
+  20: [
+    { name: "Ece", rating: 4.5, text: "Seeing the world through a wolf's eyes was very different. The chapters with Weedon Scott are beautiful." },
+    { name: "Ozan", rating: 4, text: "The fighting chapters were hard to read, but they make the ending even more meaningful." },
+    { name: "Derya", rating: 3.5, text: "A good adventure story, though some descriptions of the wild felt long to me." }
   ]
 };
 
@@ -98,5 +110,7 @@ const benimIncelemeler = {
   // Fahrenheit 451
   5: { name: "Me", rating: 4, text: "The idea of a world where books are burned is frightening, but what really made me think was that people had given up books of their own accord. The language of some chapters was a bit heavy, but when I finished I wanted to put down my phone and read a book." },
   // Tanrıların Açlığı
-  12: { name: "Me", rating: 4.5, text: "It's a long book but I never got bored. Orka's chapters were again my favorites, and Varg's growing up among the Blood-Sworn is very well written. I'm eagerly waiting for the third book." }
+  12: { name: "Me", rating: 4.5, text: "It's a long book but I never got bored. Orka's chapters were again my favorites, and Varg's growing up among the Blood-Sworn is very well written. I'm eagerly waiting for the third book." },
+  // Satranç
+  19: { name: "Me", rating: 4.5, text: "I picked it up because it was short and finished it the same night. How Dr. B. kept himself sane by playing chess against himself in his head was both impressive and frightening. I would read it again just for the last game." }
 };
